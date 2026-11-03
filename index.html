@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QR Maker</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <div class="brand">
+        <svg class="brand-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <rect x="3" y="3" width="7" height="7" rx="1" />
+          <rect x="14" y="3" width="7" height="7" rx="1" />
+          <rect x="3" y="14" width="7" height="7" rx="1" />
+          <path d="M14 14h3v3h-3zM18 18h3v3h-3zM14 20h2M20 14v2" />
+        </svg>
+        <h1>QR Maker</h1>
+      </div>
+      <span class="meta">Static &middot; Client-side</span>
+    </header>
+
+    <main class="workspace">
+      <section class="panel controls-panel" aria-label="QR Configuration">
+        <div class="tabs" role="tablist" aria-label="Content type">
+          <button type="button" class="tab is-active" role="tab" aria-selected="true" data-type="url">URL / Text</button>
+          <button type="button" class="tab" role="tab" aria-selected="false" data-type="wifi">Wi-Fi</button>
+          <button type="button" class="tab" role="tab" aria-selected="false" data-type="vcard">vCard</button>
+          <button type="button" class="tab" role="tab" aria-selected="false" data-type="email">Email</button>
+        </div>
+
+        <!-- URL / Text -->
+        <div class="tab-pane is-active" data-pane="url">
+          <div class="field">
+            <label for="input-url">Content</label>
+            <textarea id="input-url" rows="3" placeholder="https://example.com">https://example.com</textarea>
+            <div class="field-hint">
+              <span id="char-count">19 characters</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Wi-Fi -->
+        <div class="tab-pane" data-pane="wifi">
+          <div class="field">
+            <label for="wifi-ssid">Network name (SSID)</label>
+            <input id="wifi-ssid" type="text" placeholder="Office-WiFi" />
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="wifi-security">Security</label>
+              <select id="wifi-security">
+                <option value="WPA" selected>WPA / WPA2</option>
+                <option value="WEP">WEP</option>
+                <option value="nopass">None</option>
+              </select>
+            </div>
+            <div class="field" id="wifi-password-wrap">
+              <label for="wifi-password">Password</label>
+              <input id="wifi-password" type="text" placeholder="Password" />
+            </div>
+          </div>
+          <label class="checkbox">
+            <input id="wifi-hidden" type="checkbox" />
+            <span>Hidden network</span>
+          </label>
+        </div>
+
+        <!-- vCard -->
+        <div class="tab-pane" data-pane="vcard">
+          <div class="field-row">
+            <div class="field">
+              <label for="vcard-first">First name</label>
+              <input id="vcard-first" type="text" placeholder="Alex" />
+            </div>
+            <div class="field">
+              <label for="vcard-last">Last name</label>
+              <input id="vcard-last" type="text" placeholder="Rivera" />
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="vcard-phone">Phone</label>
+              <input id="vcard-phone" type="tel" placeholder="+1 555 0199" />
+            </div>
+            <div class="field">
+              <label for="vcard-email">Email</label>
+              <input id="vcard-email" type="email" placeholder="alex@example.com" />
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="vcard-org">Organization</label>
+              <input id="vcard-org" type="text" placeholder="Acme Inc." />
+            </div>
+            <div class="field">
+              <label for="vcard-url">Website</label>
+              <input id="vcard-url" type="url" placeholder="https://example.com" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Email -->
+        <div class="tab-pane" data-pane="email">
+          <div class="field">
+            <label for="email-to">To</label>
+            <input id="email-to" type="email" placeholder="hello@example.com" />
+          </div>
+          <div class="field">
+            <label for="email-subject">Subject</label>
+            <input id="email-subject" type="text" placeholder="Subject" />
+          </div>
+          <div class="field">
+            <label for="email-body">Message</label>
+            <textarea id="email-body" rows="2" placeholder="Optional message"></textarea>
+          </div>
+        </div>
+
+        <hr class="divider" />
+
+        <div class="section-heading">Appearance</div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="color-fg-hex">Foreground</label>
+            <div class="color-input">
+              <input id="color-fg" type="color" value="#0F172A" aria-label="Foreground color picker" />
+              <input id="color-fg-hex" type="text" value="#0F172A" maxlength="7" spellcheck="false" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="color-bg-hex">Background</label>
+            <div class="color-input">
+              <input id="color-bg" type="color" value="#FFFFFF" aria-label="Background color picker" />
+              <input id="color-bg-hex" type="text" value="#FFFFFF" maxlength="7" spellcheck="false" />
+            </div>
+          </div>
+        </div>
+
+        <div class="swatches" aria-label="Color presets">
+          <button type="button" class="swatch" data-fg="#0F172A" data-bg="#FFFFFF" title="Slate">
+            <span style="background:#0F172A"></span>Slate
+          </button>
+          <button type="button" class="swatch" data-fg="#1E3A8A" data-bg="#FFFFFF" title="Navy">
+            <span style="background:#1E3A8A"></span>Navy
+          </button>
+          <button type="button" class="swatch" data-fg="#14532D" data-bg="#FFFFFF" title="Forest">
+            <span style="background:#14532D"></span>Forest
+          </button>
+          <button type="button" class="swatch" data-fg="#7F1D1D" data-bg="#FFFFFF" title="Burgundy">
+            <span style="background:#7F1D1D"></span>Burgundy
+          </button>
+        </div>
+
+        <p id="contrast-warning" class="warning" hidden>Low contrast may affect scanning.</p>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="module-style">Module style</label>
+            <select id="module-style">
+              <option value="square" selected>Square</option>
+              <option value="rounded">Rounded</option>
+              <option value="dots">Dots</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="error-level">Error correction</label>
+            <select id="error-level">
+              <option value="L">L (7%)</option>
+              <option value="M" selected>M (15%)</option>
+              <option value="Q">Q (25%)</option>
+              <option value="H">H (30%)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="quiet-zone">Margin <span class="val" id="quiet-zone-val">4</span></label>
+            <input id="quiet-zone" type="range" min="1" max="8" value="4" />
+          </div>
+          <div class="field">
+            <label for="export-size">PNG size</label>
+            <select id="export-size">
+              <option value="512">512 px</option>
+              <option value="1024" selected>1024 px</option>
+              <option value="2048">2048 px</option>
+            </select>
+          </div>
+        </div>
+
+        <hr class="divider" />
+
+        <div class="section-heading">Center logo (optional)</div>
+        <div class="logo-row">
+          <label class="file-btn">
+            <input id="logo-input" type="file" accept="image/png,image/jpeg,image/svg+xml,image/webp" hidden />
+            <span id="logo-label">Choose image</span>
+          </label>
+          <button type="button" id="logo-clear" class="btn-ghost" hidden>Remove</button>
+        </div>
+
+        <div class="field" id="logo-size-wrap" hidden>
+          <label for="logo-size">Logo size <span class="val" id="logo-size-val">20%</span></label>
+          <input id="logo-size" type="range" min="12" max="28" value="20" />
+        </div>
+      </section>
+
+      <aside class="panel preview-panel" aria-label="QR Preview">
+        <div class="preview-box" id="preview-box">
+          <div id="qr-container" class="qr-container"></div>
+        </div>
+
+        <p id="status-msg" class="status-msg" role="status" aria-live="polite"></p>
+
+        <div class="actions">
+          <button type="button" id="btn-download-png" class="btn-primary">Download PNG</button>
+          <button type="button" id="btn-download-svg" class="btn-secondary">Download SVG</button>
+          <button type="button" id="btn-copy-png" class="btn-secondary">Copy Image</button>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script src="vendor/qrcode.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
